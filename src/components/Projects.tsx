@@ -13,16 +13,25 @@ function Stack({ items }: { items: string[] }) {
 
 function Featured({ project, index }: { project: FeaturedProject; index: number }) {
   const main = project.links[0];
+  const img = <img src={project.image.src} alt={project.image.alt} loading={index === 0 ? "eager" : "lazy"} />;
   return (
     <article className="featured">
-      <ExternalLink href={main.href} className="featured__media">
-        <img src={project.image.src} alt={project.image.alt} loading={index === 0 ? "eager" : "lazy"} />
-      </ExternalLink>
+      {main ? (
+        <ExternalLink href={main.href} className="featured__media">
+          {img}
+        </ExternalLink>
+      ) : (
+        <div className="featured__media">{img}</div>
+      )}
       <div className="featured__body">
         <p className="meta">
           {String(index + 1).padStart(2, "0")} · {project.year}
         </p>
-        <h3>{project.name}</h3>
+        {project.award && <p className="award">★ {project.award}</p>}
+        <h3>
+          {project.name}
+          {project.private && <span className="badge">código privado</span>}
+        </h3>
         <p className="featured__summary">{project.summary}</p>
         <ul className="featured__details">
           {project.details.map((d) => (
@@ -31,13 +40,15 @@ function Featured({ project, index }: { project: FeaturedProject; index: number 
         </ul>
         <p className="featured__role">{project.role}</p>
         <Stack items={project.stack} />
-        <p className="featured__links">
-          {project.links.map((l) => (
-            <ExternalLink key={l.href} href={l.href}>
-              {l.label} ↗
-            </ExternalLink>
-          ))}
-        </p>
+        {project.links.length > 0 && (
+          <p className="featured__links">
+            {project.links.map((l) => (
+              <ExternalLink key={l.href} href={l.href}>
+                {l.label} ↗
+              </ExternalLink>
+            ))}
+          </p>
+        )}
       </div>
     </article>
   );

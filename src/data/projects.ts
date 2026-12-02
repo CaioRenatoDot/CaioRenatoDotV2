@@ -8,6 +8,10 @@ export type FeaturedProject = {
   role: string;
   stack: string[];
   image: { src: string; alt: string };
+  /** Prêmio ou destaque, mostrado em evidência acima do título. */
+  award?: string;
+  /** Repositório privado: aparece sem link para o código. */
+  private?: boolean;
   links: ProjectLink[];
 };
 
@@ -24,6 +28,44 @@ export type Project = {
 const gh = (repo: string) => `https://github.com/CaioRenatoDot/${repo}`;
 
 export const featuredProjects: FeaturedProject[] = [
+  {
+    name: "VoiceMatchAi",
+    year: 2026,
+    award: "Vencedor do hackathon da UFAL",
+    summary:
+      "Entrevistador por voz com IA para triagem de candidatos. O recrutador cadastra a vaga, a IA conduz a entrevista falando e devolve o perfil comportamental de cada candidato.",
+    details: [
+      "Perguntas faladas (ElevenLabs) e geradas a partir do que o candidato acabou de responder",
+      "Respostas em áudio transcritas pelo Whisper e avaliadas pelo GPT-4o",
+      "Perfil do candidato em 20 traços comportamentais, comparado ao perfil ideal da vaga",
+    ],
+    role: "Equipe de 4 · fiz a base do front: dashboard de vagas, cadastro com hard e soft skills e tema claro/escuro",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "Supabase", "OpenAI", "ElevenLabs"],
+    image: {
+      src: "/images/projects/voicematchai.webp",
+      alt: "Tela de entrevista do VoiceMatchAi com perguntas da IA, respostas transcritas e o botão Responder por Áudio",
+    },
+    links: [{ label: "Código", href: gh("VoiceMatchAi") }],
+  },
+  {
+    name: "Rookie to Legend",
+    year: 2026,
+    summary:
+      "Jogo de futebol em pixel art com modo carreira. Você cria um jogador, começa num time pequeno e o controla em campo, com câmera de cima, rumo a ligas, copas e títulos mundiais.",
+    details: [
+      "Partida 11×11 em tempo real: você é o atacante, os outros 21 são da IA",
+      "Carreira com 19 países e 192 clubes, liga, copa, acesso e rebaixamento",
+      "Bots que simulam partidas e carreiras inteiras para equilibrar a IA e a evolução",
+    ],
+    role: "Projeto solo · código, pixel art e sons gerados por script",
+    stack: ["Godot 4", "GDScript", "GitHub Actions"],
+    image: {
+      src: "/images/projects/rookie-to-legend.webp",
+      alt: "Partida do Rookie to Legend vista de cima, com o aviso de gol, a rede, a torcida e o placar 1 a 1",
+    },
+    private: true,
+    links: [],
+  },
   {
     name: "Algoky",
     year: 2026,
